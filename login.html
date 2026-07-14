@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etkinlik Yönetimi - Giriş / Kayıt</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f6f7fb;
+            color: #1f2937;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 16px;
+        }
+        .auth-card {
+            width: min(480px, 100%);
+            background: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 18px 50px rgba(15, 23, 42, 0.12);
+            padding: 28px;
+        }
+        .auth-card h1 {
+            margin: 0 0 16px;
+            font-size: 1.8rem;
+            letter-spacing: -.02em;
+        }
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        .tabs button {
+            flex: 1;
+            padding: 12px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 999px;
+            background: #f8fafc;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .tabs button.active {
+            background: #2563eb;
+            color: #fff;
+            border-color: #2563eb;
+        }
+        .auth-panel {
+            display: none;
+        }
+        .auth-panel.active {
+            display: block;
+        }
+        form {
+            display: grid;
+            gap: 14px;
+        }
+        label {
+            font-size: .95rem;
+        }
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            background: #f8fafc;
+            font-size: 1rem;
+        }
+        button[type="submit"] {
+            padding: 14px 16px;
+            border: none;
+            border-radius: 12px;
+            background: #2563eb;
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .auth-message {
+            margin-top: 16px;
+            padding: 14px 16px;
+            border-radius: 14px;
+            font-size: .95rem;
+        }
+        .auth-message.info {
+            background: #dbeafe;
+            color: #1e3a8a;
+        }
+        .auth-message.error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .auth-footer {
+            margin-top: 22px;
+            font-size: .95rem;
+            color: #4b5563;
+        }
+        .auth-footer a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <main class="auth-card">
+        <h1>Etkinlik Yönetimi</h1>
+        <div class="tabs">
+            <button id="tab-login" class="active" type="button">Giriş</button>
+            <button id="tab-register" type="button">Kayıt</button>
+        </div>
+
+        <section id="login-panel" class="auth-panel active">
+            <form id="login-form">
+                <label for="login-email">Email:</label>
+                <input type="email" id="login-email" name="email" required autocomplete="username">
+                <label for="login-password">Şifre:</label>
+                <input type="password" id="login-password" name="password" required autocomplete="current-password">
+                <button type="submit">Giriş Yap</button>
+            </form>
+        </section>
+
+        <section id="register-panel" class="auth-panel">
+            <form id="register-form">
+                <label for="register-name">Ad Soyad:</label>
+                <input type="text" id="register-name" name="name" required>
+                <label for="register-email">Email:</label>
+                <input type="email" id="register-email" name="email" required autocomplete="email">
+                <label for="register-password">Şifre:</label>
+                <input type="password" id="register-password" name="password" required autocomplete="new-password">
+                <button type="submit">Kayıt Ol</button>
+            </form>
+        </section>
+
+        <div id="auth-message" class="auth-message info">Kayıtlı kullanıcıysanız lütfen giriş yapın veya yeni hesap oluşturun.</div>
+        <p class="auth-footer">Zaten bir hesabınız var mı? <a href="#" id="switch-to-login">Giriş Yap</a></p>
+    </main>
+    <script src="user.js"></script>
+</body>
+</html>
